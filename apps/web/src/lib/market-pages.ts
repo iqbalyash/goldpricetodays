@@ -9,8 +9,7 @@ import {
 } from "@/lib/homepage-data";
 import { seedMarkets, type SeedCity, type SeedCountry } from "@/lib/markets";
 import { getPrisma } from "@/lib/prisma";
-
-const ORIGIN = "https://goldpricetodays.com";
+import { pageMetadata } from "@/lib/seo";
 
 const SHORT_COUNTRY: Record<string, string> = {
   uae: "UAE",
@@ -95,7 +94,8 @@ export async function listPublicUrls(): Promise<{ path: string; lastModified: st
 export function marketTitle(page: MarketPageModel): string {
   const place = page.cityName ?? SHORT_COUNTRY[page.countrySlug] ?? page.countryName;
   if (page.kind === "city") {
-    return fitTitle(`Gold Rate in ${place} Today - 24K & 22K Per Tola & Gram`, place);
+    const unit = page.usesTola ? "Per Tola & Gram" : "Per Gram";
+    return fitTitle(`Gold Rate in ${place} Today - 24K & 22K ${unit}`, place);
   }
   const unit = page.usesTola ? "Per Tola" : "Per Gram";
   return fitTitle(`Gold Rate in ${place} Today - 24K & 22K ${unit}`, place);
@@ -120,12 +120,11 @@ export function marketDescription(page: MarketPageModel): string {
 }
 
 export function marketMetadata(page: MarketPageModel): Metadata {
-  return {
-    metadataBase: new URL(ORIGIN),
-    title: { absolute: marketTitle(page) },
+  return pageMetadata({
+    title: marketTitle(page),
     description: marketDescription(page),
-    alternates: { canonical: page.path },
-  };
+    path: page.path,
+  });
 }
 
 function buildCountry(

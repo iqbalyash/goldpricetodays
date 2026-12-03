@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { seedMarkets } from "@/lib/markets";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "About GoldPriceTodays.com" },
+export const metadata: Metadata = pageMetadata({
+  title: "About GoldPriceTodays.com",
   description:
-    "GoldPriceTodays.com aims to make gold price information accessible and easy to understand for people around the world.",
-};
+    "GoldPriceTodays.com explains gold prices, purity, weight units, and market trends for buyers, sellers, and investors.",
+  path: "/about",
+});
 
 const SECTIONS = [
   {
@@ -66,6 +69,24 @@ export default function AboutPage() {
             </section>
           ))}
         </div>
+
+        <section aria-labelledby="about-markets-heading" className="glass rounded-2xl p-5">
+          <h2 id="about-markets-heading" className="font-display text-lg font-semibold text-[#F8FAFC]">
+            Gold prices by country
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {seedMarkets.map((market) => (
+              <li key={market.slug}>
+                <Link
+                  href={`/gold-price/${market.slug}`}
+                  className="inline-flex rounded-full border border-white/10 px-3 py-1 text-sm text-[#F8FAFC] transition hover:border-amber-400/40 hover:text-[#FDE68A]"
+                >
+                  Gold price in {market.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="glass rounded-2xl p-5">
           <p className="font-display text-lg font-semibold text-[#F8FAFC]">

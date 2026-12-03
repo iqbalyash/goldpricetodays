@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@/components/legal-page";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Privacy Policy · GoldPriceTodays.com" },
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy · GoldPriceTodays.com",
   description:
-    "GoldPriceTodays.com does not ask visitors to create an account or submit personal details. This policy explains what technical data is involved in delivering the site.",
-};
+    "GoldPriceTodays.com does not ask visitors to create an account or submit personal details. Read how the site is delivered.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

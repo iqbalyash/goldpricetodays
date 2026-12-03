@@ -1,0 +1,66 @@
+import { loadPricingContext, resolveGramPrices } from "@/lib/homepage-data";
+import { seedMarkets } from "@/lib/markets";
+
+const ALIASES: Record<string, string> = {
+  pakistan: "pk pkr rupee",
+  india: "inr rupee bharat",
+  uae: "emirates dubai aed dirham",
+  "saudi-arabia": "ksa saudi sar riyal",
+  usa: "us america united states usd dollar",
+  uk: "britain england united kingdom gbp pound london",
+};
+
+export interface SearchPlace {
+  key: string;
+  name: string;
+  country: string;
+  kind: "country" | "city";
+  href: string;
+  searchText: string;
+  currencyCode: string;
+  currencySymbol: string;
+  usesTola: boolean;
+  k24: number | null;
+  k22: number | null;
+}
+
+export async function buildSearchPlaces(): Promise<SearchPlace[]> {
+  const context = await loadPricingContext();
+  const places: SearchPlace[] = [];
+
+  for (const market of seedMarkets) {
+    const countryQuote = resolveGramPrices(market, null, context);
+    places.push({
+      key: market.slug,
+      name: market.name,
+      country: market.name,
+      kind: "country",
+      href: `/gold-price/${market.slug}`,
+      searchText: `${market.name} ${market.slug} ${ALIASES[market.slug] ?? ""}`.toLowerCase(),
+      currencyCode: market.currencyCode,
+      currencySymbol: market.currencySymbol,
+      usesTola: market.usesTola,
+      k24: countryQuote?.grams.k24 ?? null,
+      k22: countryQuote?.grams.k22 ?? null,
+    });
+
+    for (const city of market.cities) {
+      const cityQuote = resolveGramPrices(market, city.slug, context);
+      places.push({
+        key: `${market.slug}/${city.slug}`,
+        name: city.name,
+        country: market.name,
+        kind: "city",
+        href: `/gold-price/${market.slug}/${city.slug}`,
+        searchText: `${city.name} ${city.slug.replaceAll("-", " ")} ${market.name}`.toLowerCase(),
+        currencyCode: market.currencyCode,
+        currencySymbol: market.currencySymbol,
+        usesTola: market.usesTola,
+        k24: cityQuote?.grams.k24 ?? null,
+        k22: cityQuote?.grams.k22 ?? null,
+      });
+    }
+  }
+
+  return places;
+}

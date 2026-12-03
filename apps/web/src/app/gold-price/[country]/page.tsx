@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { country } = await params;
   const page = await getMarketPage(country, null);
-  if (!page) return { title: { absolute: "Gold rate" } };
+  if (!page) return { title: { absolute: "Gold rate" }, robots: { index: false, follow: true } };
   return marketMetadata(page);
 }
 

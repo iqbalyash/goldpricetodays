@@ -22,7 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { country, city } = await params;
   const page = await getMarketPage(country, city);
-  if (!page) return { title: { absolute: "Gold rate" } };
+  if (!page) return { title: { absolute: "Gold rate" }, robots: { index: false, follow: true } };
   return marketMetadata(page);
 }
 

@@ -17,14 +17,17 @@ import {
 import { MarketSwitcher } from "@/components/home/market-switcher";
 import { UpdatedBadge } from "@/components/home/updated-badge";
 import { DATASET_DESCRIPTION, loadHomepageData, type ComparisonRow, type UnitPrices } from "@/lib/homepage-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Gold Price Today – Live Gold Prices Worldwide",
-  },
-  description:
-    "Check live gold prices worldwide by gram, ounce, tola, and karat. Explore country rates for Pakistan, India, the UAE, Saudi Arabia, the United States, and the United Kingdom.",
-};
+const HOME_TITLE = "Gold Price Today – Live Gold Prices Worldwide";
+const HOME_DESCRIPTION =
+  "Live gold prices by gram, ounce, tola, and karat for Pakistan, India, the UAE, Saudi Arabia, the United States, and the United Kingdom.";
+
+export const metadata: Metadata = pageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+});
 
 const KARAT_ROWS = [
   ["24K Price today", "k24"],
@@ -40,22 +43,32 @@ export default async function HomePage() {
   const updatedSource = data.snapshotUpdatedAt ? "database snapshot" : "spot feed";
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: "Gold Price Today live bullion rates",
-    description: DATASET_DESCRIPTION,
-    url: "https://goldpricetodays.com/",
-    creator: {
-      "@type": "Organization",
-      name: "Gold Price Today",
-      url: "https://goldpricetodays.com",
-    },
-    variableMeasured: [
-      "XAU/USD per troy ounce",
-      "XAG/USD per troy ounce",
-      "24K gold per gram",
-      "22K gold per gram",
-      "21K gold per gram",
-      "18K gold per gram",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: "Gold Price Today",
+        url: "https://goldpricetodays.com/",
+        description: HOME_DESCRIPTION,
+      },
+      {
+        "@type": "Dataset",
+        name: "Gold Price Today live bullion rates",
+        description: DATASET_DESCRIPTION,
+        url: "https://goldpricetodays.com/",
+        creator: {
+          "@type": "Organization",
+          name: "Gold Price Today",
+          url: "https://goldpricetodays.com",
+        },
+        variableMeasured: [
+          "XAU/USD per troy ounce",
+          "XAG/USD per troy ounce",
+          "24K gold per gram",
+          "22K gold per gram",
+          "21K gold per gram",
+          "18K gold per gram",
+        ],
+      },
     ],
   };
 
@@ -90,7 +103,7 @@ export default async function HomePage() {
             </div>
           ) : null}
           <div className="glass mt-6 rounded-2xl p-4">
-            <h2 className="font-display text-sm font-semibold text-[#F8FAFC]">Country and city</h2>
+            <h2 className="font-display text-sm font-semibold text-[#F8FAFC]">Gold price by country and city</h2>
             <div className="mt-3">
               <MarketSwitcher markets={data.markets} />
             </div>

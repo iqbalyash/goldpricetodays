@@ -2,6 +2,7 @@ import { formatCurrency } from "@goldpricetodays/shared";
 import Link from "next/link";
 import { JewelleryBillCalculator } from "@/components/home/buyer-tools";
 import { GoldFaqSection } from "@/components/GoldFaqSection";
+import { seedMarkets } from "@/lib/markets";
 import type { MarketPageModel, PurityRow } from "@/lib/market-pages";
 
 const ORIGIN = "https://goldpricetodays.com";
@@ -104,6 +105,14 @@ export function MarketScreen({ page }: { page: MarketPageModel }) {
         <h2 id="neighbors-heading" className="font-display text-xl font-semibold text-[#F8FAFC]">
           {page.kind === "city" ? `Other cities in ${page.countryName}` : `Cities in ${page.countryName}`}
         </h2>
+        {page.kind === "city" ? (
+          <p className="mt-2 text-sm text-[#94A3B8]">
+            <Link href={`/gold-price/${page.countrySlug}`} className="font-medium text-[#FDE68A] hover:underline">
+              Gold price in {page.countryName}
+            </Link>{" "}
+            is the country average before this city premium.
+          </p>
+        ) : null}
         {page.neighbors.length > 0 ? (
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {page.neighbors.map((neighbor) => (
@@ -127,6 +136,34 @@ export function MarketScreen({ page }: { page: MarketPageModel }) {
             .
           </p>
         )}
+      </section>
+
+      <section aria-labelledby="more-markets-heading">
+        <h2 id="more-markets-heading" className="font-display text-xl font-semibold text-[#F8FAFC]">
+          Gold prices in other countries
+        </h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          <li>
+            <Link
+              href="/"
+              className="inline-flex rounded-full border border-white/10 px-3 py-1 text-sm text-[#F8FAFC] transition hover:border-amber-400/40 hover:text-[#FDE68A]"
+            >
+              Worldwide gold price today
+            </Link>
+          </li>
+          {seedMarkets
+            .filter((market) => market.slug !== page.countrySlug)
+            .map((market) => (
+              <li key={market.slug}>
+                <Link
+                  href={`/gold-price/${market.slug}`}
+                  className="inline-flex rounded-full border border-white/10 px-3 py-1 text-sm text-[#F8FAFC] transition hover:border-amber-400/40 hover:text-[#FDE68A]"
+                >
+                  Gold price in {market.name}
+                </Link>
+              </li>
+            ))}
+        </ul>
       </section>
 
       <GoldFaqSection

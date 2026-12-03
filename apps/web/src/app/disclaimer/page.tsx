@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@/components/legal-page";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Disclaimer · GoldPriceTodays.com" },
+export const metadata: Metadata = pageMetadata({
+  title: "Disclaimer · GoldPriceTodays.com",
   description:
     "Gold prices on GoldPriceTodays.com are indicative. They are not a dealer quote, an offer to buy or sell gold, or financial advice.",
-};
+  path: "/disclaimer",
+});
 
 export default function DisclaimerPage() {
   return (
