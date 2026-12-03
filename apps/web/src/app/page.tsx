@@ -2,17 +2,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { formatCurrency, formatSignedPercent } from "@goldpricetodays/shared";
 import { BuyerTools } from "@/components/home/buyer-tools";
+import {
+  CalculatorCopy,
+  CountryCopy,
+  FactorCopy,
+  HistoryCopy,
+  HomeFaq,
+  KaratCopy,
+  PurityCopy,
+  UnitCopy,
+  WelcomeCopy,
+  WorldCopy,
+} from "@/components/home/home-story";
 import { MarketSwitcher } from "@/components/home/market-switcher";
 import { UpdatedBadge } from "@/components/home/updated-badge";
-import { GoldFaqSection } from "@/components/GoldFaqSection";
 import { DATASET_DESCRIPTION, loadHomepageData, type ComparisonRow, type UnitPrices } from "@/lib/homepage-data";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Gold Price Today – Live 24K & 22K Goldprice by Country & City",
+    absolute: "Gold Price Today – Live Gold Prices Worldwide",
   },
   description:
-    "Gold price today and goldprice today, with gold price today's live 24K and 22K rates by country and city. XAU/USD spot, local currency, duty, tax, and city premiums.",
+    "Check live gold prices worldwide by gram, ounce, tola, and karat. Explore country rates for Pakistan, India, the UAE, Saudi Arabia, the United States, and the United Kingdom.",
 };
 
 const KARAT_ROWS = [
@@ -60,7 +71,7 @@ export default async function HomePage() {
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-8">
         <section aria-labelledby="gold-heading">
           <h1 id="gold-heading" className="metal-title font-display max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Gold Price Today: Live Global &amp; Local Bullion Rates
+            Gold Price Today – Live Gold Prices Worldwide
           </h1>
           <div className="mt-4">
             {updatedIso ? (
@@ -70,11 +81,7 @@ export default async function HomePage() {
             )}
           </div>
           {data.feedNote ? <p className="mt-3 text-sm text-[#94A3B8]">{data.feedNote}</p> : null}
-          <p className="mt-4 max-w-3xl text-sm leading-6 text-[#94A3B8]">
-            Gold price today starts from the international fine-gold spot and is shown here as live 24K, 22K, 21K,
-            and 18K bullion rates. The cards below are the global USD quote per gram, 10 grams, tola, and troy ounce.
-            Country and city rows later on this page convert that spot and add duty, tax, and any local premium.
-          </p>
+          <WelcomeCopy />
           {worldwide ? (
             <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {KARAT_ROWS.map(([label, key]) => (
@@ -90,9 +97,11 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <WorldCopy />
+
         <section aria-labelledby="comparison-heading">
           <h2 id="comparison-heading" className="font-display text-xl font-semibold text-[#F8FAFC]">
-            Country and major city comparison
+            Country and major city rates
           </h2>
           <p className="mt-1 text-sm text-[#94A3B8]">
             USD values use the latest USD exchange rate. Open any row for that market&apos;s page.
@@ -102,49 +111,15 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="calculation-heading" className="max-w-3xl">
-          <h2 id="calculation-heading" className="font-display text-xl font-semibold text-[#F8FAFC]">
-            How Today&apos;s Goldprice Is Calculated Across Global &amp; Local Markets
-          </h2>
-          <div className="mt-3 space-y-3 text-sm leading-6 text-[#94A3B8]">
-            <p>
-              The international spot is the XAU/USD price for one troy ounce of fine gold, 31.1034768 grams. 24K uses
-              that fine-gold price. 22K is 22/24, 21K is 21/24, and 18K is 18/24. A tola is 11.6638 grams.
-            </p>
-            <p>
-              Currency conversion multiplies the USD spot by the live rate for each local currency, such as the
-              rupee, dirham, riyal, or pound. A country quote then applies that country&apos;s import duty and tax.
-              Those charges are editable market settings, not a separate statutory feed.
-            </p>
-            <p>
-              A city quote adds the Sarafa or bullion premium after duty and tax. Karachi, Rawalpindi, Mumbai, Dubai,
-              Riyadh, New York, and London each keep their own premium, market hours, and description, so the local
-              screen is not a copy of the country average.
-            </p>
-          </div>
-        </section>
-
+        <UnitCopy />
+        <CountryCopy />
+        <KaratCopy />
+        <CalculatorCopy />
         <BuyerTools countries={data.tools} history={data.history} historyNote={data.historyNote} />
-
-        <section aria-labelledby="buyer-plan-heading" className="max-w-3xl">
-          <h2 id="buyer-plan-heading" className="font-display text-xl font-semibold text-[#F8FAFC]">
-            Plan Your Purchase with Gold Price Today&apos;s Buyer Tools
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-[#94A3B8]">
-            Gold price today&apos;s buyer tools use the server-rendered country rate you select. Compare a jewellery
-            bill, an old-gold exchange value, Zakat against the 87.48 gram nisab, or the saved spot history without
-            leaving this page.
-          </p>
-        </section>
-
-        <GoldFaqSection scope="global" place="listed markets" />
-
-        <section aria-labelledby="dataset-heading" className="glass rounded-2xl p-5">
-          <h2 id="dataset-heading" className="font-display text-xl font-semibold text-[#F8FAFC]">
-            About this dataset
-          </h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#94A3B8]">{DATASET_DESCRIPTION}</p>
-        </section>
+        <HistoryCopy />
+        <FactorCopy />
+        <PurityCopy />
+        <HomeFaq />
       </div>
       </div>
     </>
@@ -242,6 +217,7 @@ function KpiCard({
         <PriceLine label="10 grams" amount={prices?.tenGram ?? null} />
         <PriceLine label="Tola" amount={prices?.tola ?? null} />
         <PriceLine label="Troy ounce" amount={prices?.ounce ?? null} />
+        <PriceLine label="Kilogram" amount={prices ? prices.gram * 1000 : null} />
       </dl>
     </article>
   );

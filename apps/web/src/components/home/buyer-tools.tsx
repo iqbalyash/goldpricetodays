@@ -41,14 +41,13 @@ export function BuyerTools({
   ];
 
   return (
-    <section className="glass rounded-2xl" aria-labelledby="buyer-tools-heading">
+    <div className="glass rounded-2xl" aria-labelledby="buyer-tools-heading">
       <div className="border-b border-white/10 px-4 py-4 sm:px-6">
-        <h2 id="buyer-tools-heading" className="font-display text-xl font-semibold text-[#F8FAFC]">
-          Buyer tools
-        </h2>
+        <h3 id="buyer-tools-heading" className="font-display text-lg font-semibold text-[#F8FAFC]">
+          Estimate from today&apos;s rate
+        </h3>
         <p className="mt-1 text-sm text-[#94A3B8]">
-          Rates below are today&apos;s server-rendered {country.name} quotes. Changing country uses those
-          stored rates. It does not hide the table above.
+          Rates below are today&apos;s {country.name} quotes. Changing country uses that market&apos;s rate.
         </p>
         <label className="mt-3 block max-w-xs text-sm">
           <span className="mb-1 block font-medium text-[#F8FAFC]">Rate country</span>
@@ -94,7 +93,7 @@ export function BuyerTools({
         {tab === "zakat" ? <ZakatCalculator key={country.slug} country={country} /> : null}
         {tab === "history" ? <PriceChart points={history} note={historyNote} /> : null}
       </div>
-    </section>
+    </div>
   );
 }
 

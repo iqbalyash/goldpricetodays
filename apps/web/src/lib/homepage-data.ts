@@ -9,7 +9,7 @@ import { seedMarkets, type SeedCountry } from "@/lib/markets";
 import { getPrisma } from "@/lib/prisma";
 
 export const DATASET_DESCRIPTION =
-  "Gold Price Today publishes server-rendered 24K, 22K, 21K, and 18K bullion rates in USD and in local currency for Pakistan, India, the United Arab Emirates, Saudi Arabia, the United States, and the United Kingdom, including major city premiums.";
+  "Gold Price Today publishes 24K, 22K, 21K, and 18K bullion rates in USD and in local currency for Pakistan, India, the United Arab Emirates, Saudi Arabia, the United States, and the United Kingdom, including major city premiums.";
 
 export const FAQ_ITEMS = [
   {
