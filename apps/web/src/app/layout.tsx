@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   description:
     "Live 24K, 22K, 21K, and 18K gold prices in USD and local currency for Pakistan, India, the UAE, Saudi Arabia, the USA, and the UK.",
   robots: { index: true, follow: true },
+  verification: {
+    google: "D5dyiq-mJyS9Eqmees4MUOG6PRYIadZMP5VaA0NhkyA",
+  },
   openGraph: {
     siteName: "Gold Price Today",
     type: "website",
