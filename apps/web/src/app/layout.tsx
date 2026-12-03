@@ -38,18 +38,36 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </span>
               <span className="font-display text-lg font-semibold tracking-tight text-[#F8FAFC]">Gold Price Today</span>
             </Link>
-            <p className="hidden text-right text-xs leading-5 text-[#94A3B8] sm:block">
-              Indicative bullion rates
-              <br />
-              Duty, tax, then city premium
-            </p>
+            <nav aria-label="Site" className="flex items-center gap-4">
+              <Link href="/about" className="text-sm text-[#F8FAFC] transition hover:text-[#FDE68A]">
+                About
+              </Link>
+              <p className="hidden text-right text-xs leading-5 text-[#94A3B8] sm:block">
+                Indicative bullion rates
+                <br />
+                Duty, tax, then city premium
+              </p>
+            </nav>
           </div>
         </header>
         <main>{children}</main>
         <footer className="border-t border-white/10 bg-[#07090E]/80">
-          <div className="mx-auto max-w-6xl px-5 py-6 text-xs leading-5 text-[#94A3B8]">
-            Indicative prices, not a dealer quote. 22K, 21K, and 18K are 22/24, 21/24, and 18/24 of fine gold. One
-            troy ounce is 31.1034768 g. One tola is 11.6638 g.
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs leading-5 text-[#94A3B8]">
+            <p>
+              Indicative prices, not a dealer quote. 22K, 21K, and 18K are 22/24, 21/24, and 18/24 of fine gold. One
+              troy ounce is 31.1034768 g. One tola is 11.6638 g.
+            </p>
+            <nav aria-label="Company" className="flex flex-wrap gap-x-4 gap-y-1">
+              <Link href="/about" className="text-[#F8FAFC] transition hover:text-[#FDE68A]">
+                About
+              </Link>
+              <Link href="/disclaimer" className="text-[#F8FAFC] transition hover:text-[#FDE68A]">
+                Disclaimer
+              </Link>
+              <Link href="/privacy" className="text-[#F8FAFC] transition hover:text-[#FDE68A]">
+                Privacy policy
+              </Link>
+            </nav>
           </div>
         </footer>
       </body>

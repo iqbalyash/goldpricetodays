@@ -27,10 +27,10 @@ export const metadata: Metadata = {
 };
 
 const KARAT_ROWS = [
-  ["24K", "k24"],
-  ["22K", "k22"],
-  ["21K", "k21"],
-  ["18K", "k18"],
+  ["24K Price today", "k24"],
+  ["22K Price today", "k22"],
+  ["21K Price today", "k21"],
+  ["18K Price today", "k18"],
 ] as const;
 
 export default async function HomePage() {
@@ -190,7 +190,7 @@ function KpiCard({
         : change < 0
           ? "border-rose-500/20 bg-rose-500/10 text-[#F43F5E]"
           : "border-white/10 bg-white/5 text-[#94A3B8]";
-  const featured = label === "24K";
+  const featured = label.startsWith("24K");
   return (
     <article
       className={`glass relative overflow-hidden rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/40 ${
@@ -198,12 +198,12 @@ function KpiCard({
       }`}
     >
       <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 h-16 w-16 bg-gradient-to-bl from-white/15 to-transparent" />
-      <div className="relative flex items-center justify-between gap-3">
+      <div className="relative flex flex-wrap items-center justify-between gap-2">
         <h2
           className={
             featured
-              ? "foil rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide uppercase"
-              : "rounded-full border border-white/15 px-2.5 py-1 text-xs font-semibold tracking-wide text-[#F8FAFC] uppercase"
+              ? "foil rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide"
+              : "rounded-full border border-white/15 px-2.5 py-1 text-xs font-semibold tracking-wide text-[#F8FAFC]"
           }
         >
           {label}
