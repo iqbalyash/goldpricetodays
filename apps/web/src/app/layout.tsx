@@ -47,9 +47,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <span className="font-display text-lg font-semibold tracking-tight text-[#F8FAFC]">Gold Price Today</span>
             </Link>
             <HeaderSearch />
-            <Link href="/about" className="shrink-0 text-sm text-[#F8FAFC] transition hover:text-[#FDE68A]">
-              About
-            </Link>
           </div>
         </header>
         <main>{children}</main>
