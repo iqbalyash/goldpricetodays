@@ -207,25 +207,17 @@ export function CountryCopy() {
         {COUNTRY_GUIDES.map((country) => (
           <li key={country.title} className="glass rounded-2xl p-5">
             <h3 className="font-display text-lg font-semibold text-[#F8FAFC]">
-              {country.href ? (
-                <Link href={country.href} className="transition hover:text-[#FDE68A]">
-                  {country.title}
-                </Link>
-              ) : (
-                country.title
-              )}
+              <Link href={country.href} className="transition hover:text-[#FDE68A]">
+                {country.title}
+              </Link>
             </h3>
             <p className="mt-2 text-sm leading-6 text-[#94A3B8]">{country.body}</p>
-            {country.href ? (
-              <Link
-                href={country.href}
-                className="mt-4 inline-flex rounded-full border border-white/10 px-3 py-1 text-sm text-[#F8FAFC] transition hover:border-amber-400/40 hover:text-[#FDE68A]"
-              >
-                View today&apos;s rate
-              </Link>
-            ) : (
-              <p className="mt-4 text-xs tracking-wide text-[#F59E0B] uppercase">Compare with the USD spot above</p>
-            )}
+            <Link
+              href={country.href}
+              className="mt-4 inline-flex rounded-full border border-white/10 px-3 py-1 text-sm text-[#F8FAFC] transition hover:border-amber-400/40 hover:text-[#FDE68A]"
+            >
+              View today&apos;s rate
+            </Link>
           </li>
         ))}
       </ul>
