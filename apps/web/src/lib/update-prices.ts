@@ -5,8 +5,8 @@ import {
 } from "@goldpricetodays/shared";
 import { decimalToNumber } from "@/lib/catalog";
 import { getPrisma } from "@/lib/prisma";
+import { fetchMetalSpot } from "@/lib/spot-feed";
 
-const GOLD_SPOT_URL = "https://api.gold-api.com/price/XAU";
 const FX_URL = "https://open.er-api.com/v6/latest/USD";
 
 export class PriceFeedError extends Error {
@@ -177,28 +177,9 @@ function usdRate(rates: Record<string, number>, currencyCode: string): number | 
 }
 
 async function fetchGoldSpot(): Promise<{ price: number; updatedAt: string }> {
-  const response = await fetch(GOLD_SPOT_URL, {
-    cache: "no-store",
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!response.ok) {
-    throw new PriceFeedError(`Gold spot request failed (${response.status}).`);
-  }
-
-  const body: unknown = await response.json();
-  if (!isRecord(body) || body.symbol !== "XAU") {
-    throw new PriceFeedError("Gold spot response did not quote XAU.");
-  }
-
-  const price = typeof body.price === "number" ? body.price : Number(body.price);
-  if (!Number.isFinite(price) || price <= 0) {
-    throw new PriceFeedError("Gold spot response did not include a usable price.");
-  }
-
-  return {
-    price,
-    updatedAt: typeof body.updatedAt === "string" ? body.updatedAt : "",
-  };
+  const spot = await fetchMetalSpot("XAU");
+  if (!spot) throw new PriceFeedError("Gold spot request failed.");
+  return spot;
 }
 
 async function fetchUsdRates(): Promise<Record<string, number>> {

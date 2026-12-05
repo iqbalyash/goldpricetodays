@@ -2,6 +2,7 @@ import { formatCurrency } from "@goldpricetodays/shared";
 import Link from "next/link";
 import { JewelleryBillCalculator } from "@/components/home/buyer-tools";
 import { GoldFaqSection } from "@/components/GoldFaqSection";
+import { CountrySeoGuide } from "@/components/market/country-seo-guide";
 import { seedMarkets } from "@/lib/markets";
 import type { MarketPageModel, PurityRow } from "@/lib/market-pages";
 
@@ -98,6 +99,8 @@ export function MarketScreen({ page }: { page: MarketPageModel }) {
           </p>
         )}
       </section>
+
+      <CountrySeoGuide page={page} />
 
       {page.tool ? <JewelleryBillCalculator country={page.tool} /> : null}
 

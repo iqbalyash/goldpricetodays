@@ -33,12 +33,12 @@ const COUNTRY_GUIDES = [
   },
   {
     title: "Gold Price in Canada",
-    href: null,
+    href: "/gold-price/canada",
     body: "Gold is an important investment asset in Canada. Buyers and investors often follow gold prices in Canadian dollars and compare them with international market rates.",
   },
   {
     title: "Gold Price in Australia",
-    href: null,
+    href: "/gold-price/australia",
     body: "Australia has a major gold mining industry and an active gold investment market. Gold prices are commonly followed in Australian dollars and are influenced by international market movements.",
   },
 ] as const;

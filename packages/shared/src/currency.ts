@@ -5,6 +5,20 @@ const LOCALE_BY_CURRENCY: Record<string, string> = {
   INR: "en-IN",
   AED: "en-AE",
   USD: "en-US",
+  CAD: "en-CA",
+  AUD: "en-AU",
+  SGD: "en-SG",
+  MYR: "ms-MY",
+  TRY: "tr-TR",
+  CNY: "zh-CN",
+  JPY: "ja-JP",
+  EUR: "de-DE",
+  ZAR: "en-ZA",
+  EGP: "en-EG",
+  BDT: "bn-BD",
+  QAR: "en-QA",
+  KWD: "en-KW",
+  OMR: "en-OM",
 };
 
 export function formatCurrency(

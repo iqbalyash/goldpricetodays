@@ -106,13 +106,24 @@ export function marketDescription(page: MarketPageModel): string {
   const fine = page.rows?.find((row) => row.karat === "24K");
   const standard = page.rows?.find((row) => row.karat === "22K");
   if (!fine || !standard) {
+    const where = page.cityName ? `${page.cityName}, ${page.countryName}` : page.countryName;
     return clip(
-      `${place} gold rates for 24K, 22K, 21K, and 18K per gram, tola, and ounce. Tax ${page.taxPercent}%, duty ${page.dutyPercent}%.`,
+      `Gold price today in ${where} for 24K, 22K, 21K, and 18K per gram. Tax ${page.taxPercent}%, duty ${page.dutyPercent}%.`,
     );
   }
   const gram = formatCurrency(fine.gram, page.currencyCode, page.currencySymbol);
   const tola = formatCurrency(standard.tola, page.currencyCode, page.currencySymbol);
-  const withHours = `${place}: 24K ${gram}/g, 22K ${tola}/tola. Tax ${page.taxPercent}%, duty ${page.dutyPercent}%. ${page.marketTimings}.`;
+  if (page.kind === "country") {
+    const cityNames = page.neighbors.map((city) => city.name);
+    const cityBit =
+      cityNames.length <= 2
+        ? cityNames.join(" and ")
+        : cityNames.length === 3
+          ? `${cityNames[0]}, ${cityNames[1]}, and ${cityNames[2]}`
+          : `${cityNames.slice(0, 2).join(", ")}, and ${cityNames.length - 2} more cities`;
+    return clip(`Gold price today in ${page.countryName}: 24K ${gram} per gram. City gold prices for ${cityBit}.`);
+  }
+  const withHours = `Gold price today in ${place}, ${page.countryName}: 24K ${gram}/g, 22K ${tola}/tola. Tax ${page.taxPercent}%, duty ${page.dutyPercent}%.`;
   if (withHours.length <= 155) return withHours;
   return clip(
     `${place}: 24K ${gram}/g, 22K ${tola}/tola. Tax ${page.taxPercent}%, duty ${page.dutyPercent}%.`,

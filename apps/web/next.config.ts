@@ -10,7 +10,8 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(appDir, "../.."),
   transpilePackages: ["@goldpricetodays/shared"],
   async redirects() {
-    const countries = "pakistan|india|uae|saudi-arabia|usa|uk";
+    const countries =
+      "pakistan|india|uae|saudi-arabia|usa|uk|canada|australia|singapore|malaysia|turkey|china|japan|germany|south-africa|egypt|bangladesh|qatar|kuwait|oman";
     return [
       {
         source: `/:country(${countries})`,

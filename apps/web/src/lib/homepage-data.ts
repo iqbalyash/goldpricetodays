@@ -7,6 +7,7 @@ import {
 import { decimalToNumber } from "@/lib/catalog";
 import { seedMarkets, type SeedCountry } from "@/lib/markets";
 import { getPrisma } from "@/lib/prisma";
+import { fetchMetalSpot } from "@/lib/spot-feed";
 
 export const DATASET_DESCRIPTION =
   "Gold Price Today publishes 24K, 22K, 21K, and 18K bullion rates in USD and in local currency for Pakistan, India, the United Arab Emirates, Saudi Arabia, the United States, and the United Kingdom, including major city premiums.";
@@ -367,21 +368,8 @@ async function loadStoredQuotes(): Promise<Record<string, StoredQuote>> {
   return stored;
 }
 
-async function fetchSpot(symbol: "XAU" | "XAG"): Promise<{ price: number; updatedAt: string } | null> {
-  try {
-    const response = await fetch(`https://api.gold-api.com/price/${symbol}`, {
-      signal: AbortSignal.timeout(12_000),
-    });
-    if (!response.ok) return null;
-    const body: unknown = await response.json();
-    if (!isRecord(body) || body.symbol !== symbol) return null;
-    const price = typeof body.price === "number" ? body.price : Number(body.price);
-    if (!Number.isFinite(price) || price <= 0) return null;
-    return { price, updatedAt: typeof body.updatedAt === "string" ? body.updatedAt : "" };
-  } catch (error) {
-    console.error(`${symbol} spot fetch failed`, error);
-    return null;
-  }
+function fetchSpot(symbol: "XAU" | "XAG"): Promise<{ price: number; updatedAt: string } | null> {
+  return fetchMetalSpot(symbol);
 }
 
 async function fetchUsdRates(): Promise<Record<string, number> | null> {

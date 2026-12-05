@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { formatCurrency, formatSignedPercent } from "@goldpricetodays/shared";
 import { BuyerTools } from "@/components/home/buyer-tools";
+import { CountryMenu } from "@/components/home/country-menu";
 import {
   CalculatorCopy,
   CountryCopy,
@@ -146,8 +147,8 @@ function Ticker({
 }) {
   return (
     <div className="sticky top-14 z-30 border-b border-white/10 bg-[#07090E]/80 text-[#F8FAFC] backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.16em] text-[#10B981] uppercase">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -156,13 +157,13 @@ function Ticker({
             Live feed
           </p>
           <dl className="flex flex-wrap gap-2 text-sm">
-            <div className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 shadow-[0_0_25px_rgba(245,158,11,0.22)]">
+            <div className="flex items-baseline gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 shadow-[0_0_25px_rgba(245,158,11,0.22)]">
               <dt className="text-[0.65rem] tracking-wide text-[#94A3B8] uppercase">Spot gold XAU/USD</dt>
               <dd className="num text-sm font-semibold text-[#FDE68A]">
                 {data.goldUsdPerOunce === null ? "—" : `${formatCurrency(data.goldUsdPerOunce, "USD", "$")} / oz`}
               </dd>
             </div>
-            <div className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1">
+            <div className="flex items-baseline gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1">
               <dt className="text-[0.65rem] tracking-wide text-[#94A3B8] uppercase">Spot silver XAG/USD</dt>
               <dd className="num text-sm font-semibold text-[#F8FAFC]">
                 {data.silverUsdPerOunce === null ? "—" : `${formatCurrency(data.silverUsdPerOunce, "USD", "$")} / oz`}
@@ -170,17 +171,7 @@ function Ticker({
             </div>
           </dl>
         </div>
-        <nav aria-label="Top countries" className="flex flex-wrap gap-2 text-sm">
-          {data.markets.map((market) => (
-            <Link
-              key={market.slug}
-              href={`/gold-price/${market.slug}`}
-              className="rounded-full border border-white/10 px-3 py-1 text-[#F8FAFC] transition hover:border-amber-400/40 hover:text-[#FDE68A]"
-            >
-              {market.name}
-            </Link>
-          ))}
-        </nav>
+        <CountryMenu markets={data.markets} />
       </div>
     </div>
   );

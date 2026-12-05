@@ -8,6 +8,20 @@ const ALIASES: Record<string, string> = {
   "saudi-arabia": "ksa saudi sar riyal",
   usa: "us america united states usd dollar",
   uk: "britain england united kingdom gbp pound london",
+  canada: "ca cad canadian dollar toronto vancouver montreal",
+  australia: "au aud australian dollar sydney melbourne perth",
+  singapore: "sg sgd",
+  malaysia: "my myr ringgit kuala lumpur",
+  turkey: "tr try lira turkiye istanbul",
+  china: "cn cny yuan rmb renminbi shanghai beijing",
+  japan: "jp jpy yen tokyo",
+  germany: "de eur euro frankfurt berlin",
+  "south-africa": "za zar rand johannesburg",
+  egypt: "eg egp cairo",
+  bangladesh: "bd bdt taka dhaka bhori",
+  qatar: "qa qar riyal doha",
+  kuwait: "kw kwd dinar",
+  oman: "om omr rial muscat",
 };
 
 export interface SearchPlace {
