@@ -41,6 +41,42 @@ const LOCAL_NOTE: Record<string, string> = {
     "Gold price today in Kuwait is quoted in dinars. Kuwait City is the listed souk screen, priced from the Kuwait average plus its city premium.",
   oman:
     "The gold price in Oman is followed in rials, with Muscat as the listed city. The Muscat gold price today is the Oman average plus the city premium.",
+  switzerland:
+    "Switzerland is a major bullion market, and the gold price today is quoted in Swiss francs. Zurich and Geneva are the city gold prices on this screen.",
+  "hong-kong":
+    "Hong Kong is a compact gold trading market, so the country gold price and the Hong Kong city gold price sit close together. Buyers usually read the rate per gram in Hong Kong dollars.",
+  nepal:
+    "In Nepal the gold price is discussed per gram and per tola. This site uses its 11.6638 gram tola for that comparison. Kathmandu and Pokhara are the city gold prices.",
+  "sri-lanka":
+    "Gold price today in Sri Lanka is quoted in rupees per gram. Colombo is the main screen, and Kandy adds its own city premium.",
+  thailand:
+    "The gold price in Thailand is followed in baht by jewellery buyers. Bangkok is the main screen, and Chiang Mai is priced from that Thailand average plus its city premium.",
+  indonesia:
+    "Gold price today in Indonesia is quoted in rupiah. Jakarta and Surabaya share the Indonesia screen, then separate by the city premium.",
+  vietnam:
+    "The gold price in Vietnam is watched in dong. Ho Chi Minh City is the main screen, and Hanoi is the other listed city gold price.",
+  philippines:
+    "Gold price today in the Philippines is quoted in pesos. Manila is the main screen, and Cebu adds a wider city premium.",
+  "south-korea":
+    "The gold price in South Korea is quoted in won per gram. Seoul is the main screen, and Busan is the other listed city rate.",
+  france:
+    "Gold price today in France is the euro retail screen. Paris and Lyon are the city pages, each with its own premium over the France average.",
+  italy:
+    "The gold price in Italy is quoted in euros. Milan is the main screen, and Rome is priced from that Italy average plus its city premium.",
+  spain:
+    "Gold price today in Spain is followed in euros. Madrid and Barcelona share the Spain screen, then differ by the city premium.",
+  austria:
+    "Austria's gold price today is a euro bullion screen, with Vienna as the listed city. The Vienna gold price today is the Austria average plus the city premium.",
+  mexico:
+    "Gold price today in Mexico is quoted in pesos. Mexico City is the main screen, and Guadalajara adds its own city premium.",
+  brazil:
+    "The gold price in Brazil is followed in reais. São Paulo is the main screen, and Rio de Janeiro is the other listed city gold price.",
+  "new-zealand":
+    "Gold price today in New Zealand is quoted in New Zealand dollars. Auckland and Wellington are the city rates on this page.",
+  bahrain:
+    "The gold price in Bahrain is a Manama retail screen quoted in dinars. Manama is the listed city, so the city gold price today is the Bahrain average plus that city's premium.",
+  ghana:
+    "Ghana is a gold-producing country, and the local gold price today is quoted in cedis. Accra and Kumasi are the city rates on this page.",
 };
 
 export interface CountrySeoGuide {

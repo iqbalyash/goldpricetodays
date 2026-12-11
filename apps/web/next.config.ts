@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@goldpricetodays/shared"],
   async redirects() {
     const countries =
-      "pakistan|india|uae|saudi-arabia|usa|uk|canada|australia|singapore|malaysia|turkey|china|japan|germany|south-africa|egypt|bangladesh|qatar|kuwait|oman";
+      "pakistan|india|uae|saudi-arabia|usa|uk|canada|australia|singapore|malaysia|turkey|china|japan|germany|south-africa|egypt|bangladesh|qatar|kuwait|oman|switzerland|hong-kong|nepal|sri-lanka|thailand|indonesia|vietnam|philippines|south-korea|france|italy|spain|austria|mexico|brazil|new-zealand|bahrain|ghana";
     return [
       {
         source: `/:country(${countries})`,

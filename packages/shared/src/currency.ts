@@ -19,6 +19,20 @@ const LOCALE_BY_CURRENCY: Record<string, string> = {
   QAR: "en-QA",
   KWD: "en-KW",
   OMR: "en-OM",
+  CHF: "de-CH",
+  HKD: "en-HK",
+  NPR: "ne-NP",
+  LKR: "en-LK",
+  THB: "th-TH",
+  IDR: "id-ID",
+  VND: "vi-VN",
+  PHP: "en-PH",
+  KRW: "ko-KR",
+  MXN: "es-MX",
+  BRL: "pt-BR",
+  NZD: "en-NZ",
+  BHD: "en-BH",
+  GHS: "en-GH",
 };
 
 export function formatCurrency(

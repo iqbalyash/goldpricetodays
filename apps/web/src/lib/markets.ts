@@ -726,4 +726,484 @@ export const seedMarkets: SeedCountry[] = [
       },
     ],
   },
+  {
+    slug: "switzerland",
+    name: "Switzerland",
+    currencyCode: "CHF",
+    currencySymbol: "CHF",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "zurich",
+        name: "Zurich",
+        localPremiumPercent: 0.5,
+        marketTimings: "Mon–Fri, 9:00 AM – 6:00 PM CET",
+        localDescription:
+          "Zurich is the Swiss franc bullion screen on this site. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "geneva",
+        name: "Geneva",
+        localPremiumPercent: 0.55,
+        marketTimings: "Mon–Fri, 9:00 AM – 6:00 PM CET",
+        localDescription:
+          "Geneva dealers quote a small premium over the Switzerland average. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "hong-kong",
+    name: "Hong Kong",
+    currencyCode: "HKD",
+    currencySymbol: "HK$",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "hong-kong",
+        name: "Hong Kong",
+        localPremiumPercent: 0.4,
+        marketTimings: "Mon–Sat, 10:00 AM – 7:00 PM HKT",
+        localDescription:
+          "Hong Kong gold shops quote the local screen in Hong Kong dollars. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "nepal",
+    name: "Nepal",
+    currencyCode: "NPR",
+    currencySymbol: "NPR",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: true,
+    cities: [
+      {
+        slug: "kathmandu",
+        name: "Kathmandu",
+        localPremiumPercent: 0.55,
+        marketTimings: "Sun–Fri, 10:00 AM – 7:00 PM NPT",
+        localDescription:
+          "Kathmandu New Road quotes gold in rupees by gram and by tola. This site's tola is 11.6638 g. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "pokhara",
+        name: "Pokhara",
+        localPremiumPercent: 0.65,
+        marketTimings: "Sun–Fri, 10:00 AM – 7:00 PM NPT",
+        localDescription:
+          "Pokhara jewellers follow the Kathmandu screen with a wider local premium. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "sri-lanka",
+    name: "Sri Lanka",
+    currencyCode: "LKR",
+    currencySymbol: "LKR",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "colombo",
+        name: "Colombo",
+        localPremiumPercent: 0.6,
+        marketTimings: "Mon–Sat, 9:30 AM – 6:30 PM SLST",
+        localDescription:
+          "Colombo Pettah is the Sri Lanka rupee screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "kandy",
+        name: "Kandy",
+        localPremiumPercent: 0.7,
+        marketTimings: "Mon–Sat, 9:30 AM – 6:30 PM SLST",
+        localDescription:
+          "Kandy gold shops quote a wider premium than Colombo. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "thailand",
+    name: "Thailand",
+    currencyCode: "THB",
+    currencySymbol: "฿",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "bangkok",
+        name: "Bangkok",
+        localPremiumPercent: 0.5,
+        marketTimings: "Mon–Sat, 10:00 AM – 7:00 PM ICT",
+        localDescription:
+          "Bangkok Yaowarat is the baht bullion and jewellery screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "chiang-mai",
+        name: "Chiang Mai",
+        localPremiumPercent: 0.6,
+        marketTimings: "Mon–Sat, 10:00 AM – 7:00 PM ICT",
+        localDescription:
+          "Chiang Mai retailers add a small premium over the Thailand average. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "indonesia",
+    name: "Indonesia",
+    currencyCode: "IDR",
+    currencySymbol: "Rp",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "jakarta",
+        name: "Jakarta",
+        localPremiumPercent: 0.55,
+        marketTimings: "Mon–Sat, 9:00 AM – 6:00 PM WIB",
+        localDescription:
+          "Jakarta is the rupiah gold screen for Indonesia. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "surabaya",
+        name: "Surabaya",
+        localPremiumPercent: 0.6,
+        marketTimings: "Mon–Sat, 9:00 AM – 6:00 PM WIB",
+        localDescription:
+          "Surabaya gold shops follow the Jakarta screen with a small city premium. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "vietnam",
+    name: "Vietnam",
+    currencyCode: "VND",
+    currencySymbol: "₫",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "ho-chi-minh-city",
+        name: "Ho Chi Minh City",
+        localPremiumPercent: 0.5,
+        marketTimings: "Mon–Sat, 8:30 AM – 6:00 PM ICT",
+        localDescription:
+          "Ho Chi Minh City is the main dong gold screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "hanoi",
+        name: "Hanoi",
+        localPremiumPercent: 0.55,
+        marketTimings: "Mon–Sat, 8:30 AM – 6:00 PM ICT",
+        localDescription:
+          "Hanoi jewellers quote close to the Ho Chi Minh City screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "philippines",
+    name: "Philippines",
+    currencyCode: "PHP",
+    currencySymbol: "₱",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "manila",
+        name: "Manila",
+        localPremiumPercent: 0.55,
+        marketTimings: "Mon–Sat, 10:00 AM – 7:00 PM PHT",
+        localDescription:
+          "Manila is the peso gold screen for the Philippines. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "cebu",
+        name: "Cebu",
+        localPremiumPercent: 0.65,
+        marketTimings: "Mon–Sat, 10:00 AM – 7:00 PM PHT",
+        localDescription:
+          "Cebu retailers quote a wider premium than Manila. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "south-korea",
+    name: "South Korea",
+    currencyCode: "KRW",
+    currencySymbol: "₩",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "seoul",
+        name: "Seoul",
+        localPremiumPercent: 0.45,
+        marketTimings: "Mon–Fri, 9:30 AM – 6:00 PM KST",
+        localDescription:
+          "Seoul is the won bullion screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "busan",
+        name: "Busan",
+        localPremiumPercent: 0.55,
+        marketTimings: "Mon–Fri, 9:30 AM – 6:00 PM KST",
+        localDescription:
+          "Busan shops add a small premium over the South Korea average. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "france",
+    name: "France",
+    currencyCode: "EUR",
+    currencySymbol: "€",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "paris",
+        name: "Paris",
+        localPremiumPercent: 0.85,
+        marketTimings: "Mon–Sat, 10:00 AM – 7:00 PM CET",
+        localDescription:
+          "Paris is the euro retail screen for France. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "lyon",
+        name: "Lyon",
+        localPremiumPercent: 0.8,
+        marketTimings: "Mon–Sat, 10:00 AM – 7:00 PM CET",
+        localDescription:
+          "Lyon jewellers quote slightly tighter than the Paris premium. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "italy",
+    name: "Italy",
+    currencyCode: "EUR",
+    currencySymbol: "€",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "milan",
+        name: "Milan",
+        localPremiumPercent: 0.85,
+        marketTimings: "Mon–Sat, 9:30 AM – 7:00 PM CET",
+        localDescription:
+          "Milan is the Italy gold screen in euros. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "rome",
+        name: "Rome",
+        localPremiumPercent: 0.9,
+        marketTimings: "Mon–Sat, 9:30 AM – 7:00 PM CET",
+        localDescription:
+          "Rome retailers quote a slightly wider premium than Milan. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "spain",
+    name: "Spain",
+    currencyCode: "EUR",
+    currencySymbol: "€",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "madrid",
+        name: "Madrid",
+        localPremiumPercent: 0.8,
+        marketTimings: "Mon–Sat, 10:00 AM – 8:00 PM CET",
+        localDescription:
+          "Madrid is the Spain euro gold screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "barcelona",
+        name: "Barcelona",
+        localPremiumPercent: 0.85,
+        marketTimings: "Mon–Sat, 10:00 AM – 8:00 PM CET",
+        localDescription:
+          "Barcelona shops add a small premium over the Madrid screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "austria",
+    name: "Austria",
+    currencyCode: "EUR",
+    currencySymbol: "€",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "vienna",
+        name: "Vienna",
+        localPremiumPercent: 0.6,
+        marketTimings: "Mon–Fri, 9:00 AM – 6:00 PM CET",
+        localDescription:
+          "Vienna is the Austria euro bullion screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "mexico",
+    name: "Mexico",
+    currencyCode: "MXN",
+    currencySymbol: "MX$",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "mexico-city",
+        name: "Mexico City",
+        localPremiumPercent: 0.7,
+        marketTimings: "Mon–Sat, 10:00 AM – 7:00 PM CST",
+        localDescription:
+          "Mexico City is the peso gold screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "guadalajara",
+        name: "Guadalajara",
+        localPremiumPercent: 0.75,
+        marketTimings: "Mon–Sat, 10:00 AM – 7:00 PM CST",
+        localDescription:
+          "Guadalajara jewellers follow the Mexico City screen with a small city premium. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "brazil",
+    name: "Brazil",
+    currencyCode: "BRL",
+    currencySymbol: "R$",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "sao-paulo",
+        name: "São Paulo",
+        localPremiumPercent: 0.75,
+        marketTimings: "Mon–Fri, 10:00 AM – 6:00 PM BRT",
+        localDescription:
+          "São Paulo is the real gold screen for Brazil. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "rio-de-janeiro",
+        name: "Rio de Janeiro",
+        localPremiumPercent: 0.85,
+        marketTimings: "Mon–Fri, 10:00 AM – 6:00 PM BRT",
+        localDescription:
+          "Rio de Janeiro retailers quote a wider premium than São Paulo. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "new-zealand",
+    name: "New Zealand",
+    currencyCode: "NZD",
+    currencySymbol: "NZ$",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "auckland",
+        name: "Auckland",
+        localPremiumPercent: 0.65,
+        marketTimings: "Mon–Fri, 9:00 AM – 5:00 PM NZST",
+        localDescription:
+          "Auckland is the New Zealand dollar gold screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "wellington",
+        name: "Wellington",
+        localPremiumPercent: 0.7,
+        marketTimings: "Mon–Fri, 9:00 AM – 5:00 PM NZST",
+        localDescription:
+          "Wellington shops quote a small premium over the Auckland screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "bahrain",
+    name: "Bahrain",
+    currencyCode: "BHD",
+    currencySymbol: "BHD",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "manama",
+        name: "Manama",
+        localPremiumPercent: 0.4,
+        marketTimings: "Sat–Thu, 10:00 AM – 9:00 PM AST",
+        localDescription:
+          "Manama Gold City is the Bahrain dinar retail screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
+  {
+    slug: "ghana",
+    name: "Ghana",
+    currencyCode: "GHS",
+    currencySymbol: "GH₵",
+    defaultTaxPercent: 0,
+    defaultDutyPercent: 0,
+    jewelleryTaxPercent: 0,
+    usesTola: false,
+    cities: [
+      {
+        slug: "accra",
+        name: "Accra",
+        localPremiumPercent: 0.7,
+        marketTimings: "Mon–Sat, 9:00 AM – 6:00 PM GMT",
+        localDescription:
+          "Accra is the cedi gold screen. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+      {
+        slug: "kumasi",
+        name: "Kumasi",
+        localPremiumPercent: 0.75,
+        marketTimings: "Mon–Sat, 9:00 AM – 6:00 PM GMT",
+        localDescription:
+          "Kumasi jewellers follow the Accra screen with a small city premium. Tax and duty on this screen start at 0% until edited. They are not a live statutory feed.",
+      },
+    ],
+  },
 ];
